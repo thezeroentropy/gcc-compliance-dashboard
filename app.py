@@ -66,6 +66,7 @@ intelligence_gaps = [
 # 2. APP INITIALIZATION & STYLING DESIGN
 # =============================================================================
 app = dash.Dash(__name__, external_stylesheets=[dbc.themes.BOOTSTRAP], suppress_callback_exceptions=True)
+server = app.server
 app.title = "GCC Sovereign Data Infrastructure Analytics Platform"
 
 BG_DARK = "#0B132B"
