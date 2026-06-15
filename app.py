@@ -18,7 +18,7 @@ penalty_data = [
 timeline_data = [
     {"Event": "KSA PDPL Grace Period Expiry", "Date": "2024-09-14", "Status": "Expired", "Tier": "[Tier A] Verified Fact"},
     {"Event": "Oman PDPL Grace Period Expiry", "Date": "2026-02-05", "Status": "Expired", "Tier": "[Tier A] Verified Fact"},
-    {"Event": "Horizon Horizon Operational Planning Window", "Date": "2026-12-31", "Status": "Active Target", "Tier": "[Tier E] Structured Inference"}
+    {"Event": "Horizon Operational Planning Window", "Date": "2026-12-31", "Status": "Active Target", "Tier": "[Tier E] Structured Inference"}
 ]
 
 enforcement_data = {
@@ -54,18 +54,34 @@ risk_matrix = [
 ]
 
 intelligence_gaps = [
-    {"Parameter": "SDAIA Adequacy Whitelist", "Jurisdiction": "Saudi Arabia (KSA)", "Status": "Unknown / Missing", "Details": "SDAIA has not yet published its official 'adequate countries' whitelist for cross-border data transfers. Regulated foreign endpoints remain unverified."},
-    {"Parameter": "Qatar Data Breach Notification Window", "Jurisdiction": "Qatar", "Status": "Publicly Unavailable", "Details": "The exact binding timeframe (hours/days) to report breaches to the Compliance and Data Protection Department under Law No. 13 of 2016 is unreleased."},
-    {"Parameter": "Bahrain Explicit Statutory Notification Window", "Jurisdiction": "Bahrain", "Status": "Missing from Main Statutory Text", "Details": "Law No. 30 of 2018 does not explicitly prescribe a timeframe in the main text. Evaluated at 72 hours based on professional legal guidance (Tier D)."},
-    {"Parameter": "Global AI Hub Law Enactment Timeline", "Jurisdiction": "Saudi Arabia (KSA)", "Status": "Draft Status Only", "Details": "Final passage timeline of the draft Global AI Hub Law remains unknown; text may focus on data embassies rather than AI ethics."},
-    {"Parameter": "Oman Article 39 TIA Parameters", "Jurisdiction": "Oman", "Status": "Publicly Unavailable", "Details": "Specific templates, evaluation metrics, and documentation formats required for Transfer Impact Assessments are not detailed in available regulatory texts."},
-    {"Parameter": "Competitor Revenue, Valuation & Headcounts", "Jurisdiction": "GCC Regional (SGC, Verify Wise, Hazer, SGS)", "Status": "No Verified Data Available", "Details": "Corporate financial metrics, margins, and exact operational sizes are completely withheld or publically unavailable."}
+    {"Parameter": "SDAIA Adequacy Whitelist", "Jurisdiction": "Saudi Arabia (KSA)", "Status": "Unknown / Missing", "Details": "SDAIA has not yet published its official 'adequate countries' whitelist for cross-border data transfers."},
+    {"Parameter": "Qatar Data Breach Notification Window", "Jurisdiction": "Qatar", "Status": "Publicly Unavailable", "Details": "The exact binding timeframe to report breaches under Law No. 13 of 2016 is unreleased within reviewed parameters."},
+    {"Parameter": "Bahrain Explicit Statutory Notification Window", "Jurisdiction": "Bahrain", "Status": "Missing from Main Text", "Details": "Law No. 30 of 2018 does not explicitly prescribe a timeframe in the main text."},
+    {"Parameter": "Global AI Hub Law Enactment Timeline", "Jurisdiction": "Saudi Arabia (KSA)", "Status": "Draft Status Only", "Details": "Final passage timeline of the draft Global AI Hub Law remains unknown."},
+    {"Parameter": "Oman Article 39 TIA Parameters", "Jurisdiction": "Oman", "Status": "Publicly Unavailable", "Details": "Specific evaluation metrics for Transfer Impact Assessments under Article 39 are not detailed in the available text."},
+    {"Parameter": "Competitor Revenue, Valuation & Headcounts", "Jurisdiction": "GCC Regional Entities", "Status": "No Verified Data Available", "Details": "Corporate financial metrics, valuations, and headcounts are completely unavailable for SGC, Verify Wise, Hazer, and SGS Oman."}
+]
+
+source_registry = [
+    {"ID": "Ref 4", "Title": "Saudi Arabia Personal Data Protection Law (PDPL)", "Type": "Royal Decree No. M/19", "Authority": "SDAIA", "Tier": "Tier A"},
+    {"ID": "Ref 5", "Title": "DIFC Regulation 10 - AI and Automated Decision-Making", "Type": "Algorithmic Standard", "Authority": "DIFC Authority", "Tier": "Tier A"},
+    {"ID": "Ref 6", "Title": "Kuwait Cloud Computing Regulatory Framework", "Type": "Resolution No. 112 of 2021", "Authority": "CITRA", "Tier": "Tier A"},
+    {"ID": "Ref 7", "Title": "Oman Personal Data Protection Law (PDPL)", "Type": "Royal Decree No. 6/2022", "Authority": "MTCIT", "Tier": "Tier A"},
+    {"ID": "Ref 8", "Title": "UAE Federal Decree-Law No. 45 of 2021 on Personal Data Protection", "Type": "Federal Statutory Law", "Authority": "UAE Data Office", "Tier": "Tier A"},
+    {"ID": "Ref 10", "Title": "Qatar Law No. (13) of 2016 on Protecting Personal Data Privacy", "Type": "Legislative Statute", "Authority": "CDP / NCGAA", "Tier": "Tier A"},
+    {"ID": "Ref 11", "Title": "Central Bank of Bahrain (CBB) Rulebook", "Type": "Outsourcing & Cyber Modules", "Authority": "CBB Regulatory Database", "Tier": "Tier A"},
+    {"ID": "Ref 12", "Title": "Saudi Essential Cybersecurity Controls (ECC-1:2018) & CCC", "Type": "Mandated Infrastructure Standard", "Authority": "NCA", "Tier": "Tier A"}
 ]
 
 # =============================================================================
 # 2. APP INITIALIZATION & STYLING DESIGN
 # =============================================================================
-app = dash.Dash(__name__, external_stylesheets=[dbc.themes.BOOTSTRAP], suppress_callback_exceptions=True)
+app = dash.Dash(
+    __name__, 
+    external_stylesheets=[dbc.themes.BOOTSTRAP], 
+    suppress_callback_exceptions=True,
+    meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1.0"}]
+)
 server = app.server
 app.title = "GCC Sovereign Data Infrastructure Analytics Platform"
 
@@ -90,8 +106,8 @@ app.layout = html.Div(
                     html.A(
                         dbc.Row(
                             [
-                                dbc.Col(html.Span("🏛️", style={"fontSize": "2rem", "marginRight": "10px"})),
-                                dbc.Col(dbc.NavbarBrand("GCC DATA SOVEREIGNTY & AI GOVERNANCE SYSTEM", className="ms-2", style={"fontWeight": "bold", "letterSpacing": "1px", "color": TEXT_LIGHT})),
+                                dbc.Col(html.Span("🏛️", style={"fontSize": "1.75rem", "marginRight": "8px"})),
+                                dbc.Col(dbc.NavbarBrand("GCC DATA SOVEREIGNTY SYSTEM", className="ms-1 header-title", style={"fontWeight": "bold", "letterSpacing": "0.5px", "color": TEXT_LIGHT, "fontSize": "1.1rem"})),
                             ],
                             align="center",
                             className="g-0",
@@ -99,13 +115,13 @@ app.layout = html.Div(
                         href="/control-tower",
                         style={"textDecoration": "none"},
                     ),
-                    dbc.Badge("HORIZON 2026 COMPLIANCE WINDOW", color="danger", className="px-3 py-2", style={"fontWeight": "600", "borderRadius": "4px"})
+                    dbc.Badge("HORIZON 2026", color="danger", className="px-2 py-2 ms-auto", style={"fontWeight": "600", "borderRadius": "4px", "fontSize": "0.8rem"})
                 ],
                 fluid=True
             ),
             color=BG_CARD,
             dark=True,
-            className="border-bottom border-secondary mb-4 shadow-sm"
+            className="border-bottom border-secondary mb-3 shadow-sm py-2"
         ),
 
         dbc.Container(
@@ -114,134 +130,144 @@ app.layout = html.Div(
                 dbc.Row([
                     # Sidebar Navigation Panel
                     dbc.Col(
-                        width=3,
+                        xs={"size": 12, "order": "first"},
+                        md={"size": 4, "order": "first"},
+                        lg={"size": 3, "order": "first"},
+                        className="mb-3",
                         children=[
                             html.Div(
-                                style={"backgroundColor": BG_CARD, "padding": "20px", "borderRadius": "8px", "boxShadow": "0 4px 15px rgba(0,0,0,0.3)", "border": "1px solid #2A3457"},
+                                style={"backgroundColor": BG_CARD, "padding": "15px", "borderRadius": "8px", "boxShadow": "0 4px 15px rgba(0,0,0,0.3)", "border": "1px solid #2A3457"},
                                 children=[
-                                    html.H5("SYSTEM CONTROLS", style={"fontWeight": "bold", "color": ACCENT_CYAN, "borderBottom": "2px solid #2A3457", "paddingBottom": "10px"}),
-                                    html.P("Select Target View:", style={"color": TEXT_LIGHT, "fontSize": "0.9rem", "marginTop": "15px", "fontWeight": "500"}),
+                                    html.H5("SYSTEM CONTROLS", style={"fontWeight": "bold", "color": ACCENT_CYAN, "borderBottom": "2px solid #2A3457", "paddingBottom": "8px", "fontSize": "1.1rem"}),
+                                    html.P("Select Target View:", style={"color": TEXT_LIGHT, "fontSize": "0.9rem", "marginTop": "12px", "fontWeight": "500"}),
                                     dbc.Nav(
                                         [
-                                            dbc.NavLink("1. Compliance Control Tower", href="/control-tower", id="page-1-link", style={"color": TEXT_LIGHT, "padding": "12px", "borderRadius": "4px", "marginBottom": "5px"}),
-                                            dbc.NavLink("2. Accessibility Heatmap", href="/feasibility", id="page-2-link", style={"color": TEXT_LIGHT, "padding": "12px", "borderRadius": "4px", "marginBottom": "5px"}),
-                                            dbc.NavLink("3. Vertical Appraisals", href="/verticals", id="page-3-link", style={"color": TEXT_LIGHT, "padding": "12px", "borderRadius": "4px", "marginBottom": "5px"}),
-                                            dbc.NavLink("4. Strategic Risk Response", href="/risks", id="page-4-link", style={"color": TEXT_LIGHT, "padding": "12px", "borderRadius": "4px", "marginBottom": "5px"}),
-                                            dbc.NavLink("5. Integrity & Intelligence Gaps", href="/gaps", id="page-5-link", style={"color": TEXT_LIGHT, "padding": "12px", "borderRadius": "4px"})
+                                            dbc.NavLink("1. Compliance Control Tower", href="/control-tower", id="page-1-link", style={"color": TEXT_LIGHT, "padding": "10px", "borderRadius": "4px", "marginBottom": "4px", "fontSize": "0.85rem"}),
+                                            dbc.NavLink("2. Accessibility Heatmap", href="/feasibility", id="page-2-link", style={"color": TEXT_LIGHT, "padding": "10px", "borderRadius": "4px", "marginBottom": "4px", "fontSize": "0.85rem"}),
+                                            dbc.NavLink("3. Vertical Appraisals", href="/verticals", id="page-3-link", style={"color": TEXT_LIGHT, "padding": "10px", "borderRadius": "4px", "marginBottom": "4px", "fontSize": "0.85rem"}),
+                                            dbc.NavLink("4. Strategic Risk Response", href="/risks", id="page-4-link", style={"color": TEXT_LIGHT, "padding": "10px", "borderRadius": "4px", "marginBottom": "4px", "fontSize": "0.85rem"}),
+                                            dbc.NavLink("5. Integrity & Intelligence Gaps", href="/gaps", id="page-5-link", style={"color": TEXT_LIGHT, "padding": "10px", "borderRadius": "4px", "fontSize": "0.85rem"})
                                         ],
                                         vertical=True,
                                         pills=True,
                                         id="sidebar-navigation"
                                     ),
-                                    html.Hr(style={"borderColor": "#2A3457", "marginTop": "25px"}),
-                                    html.H6("GLOBAL EVIDENCE PARAMS", style={"fontWeight": "bold", "fontSize": "0.85rem", "color": ACCENT_CYAN}),
+                                    html.Hr(style={"borderColor": "#2A3457", "marginTop": "20px"}),
+                                    html.H6("GLOBAL EVIDENCE PARAMS", style={"fontWeight": "bold", "fontSize": "0.8rem", "color": ACCENT_CYAN}),
                                     html.Div([
-                                        html.Div("👑 [Tier A] Statutory Decree - 100% Traceable", style={"fontSize": "0.75rem", "color": COLOR_OK, "marginBottom": "4px"}),
-                                        html.Div("📋 [Tier B] Verified Agency Release", style={"fontSize": "0.75rem", "color": ACCENT_CYAN, "marginBottom": "4px"}),
-                                        html.Div("⚖️ [Tier E] Structured Analyst Inference", style={"fontSize": "0.75rem", "color": COLOR_HIGH})
-                                    ], className="mt-2", style={"lineHeight": "1.4"})
+                                        html.Div("👑 [Tier A] Statutory Decree", style={"fontSize": "0.7rem", "color": COLOR_OK, "marginBottom": "2px"}),
+                                        html.Div("📋 [Tier B] Verified Release", style={"fontSize": "0.7rem", "color": ACCENT_CYAN, "marginBottom": "2px"}),
+                                        html.Div("⚖️ [Tier E] Analyst Inference", style={"fontSize": "0.7rem", "color": COLOR_HIGH})
+                                    ], className="mt-1", style={"lineHeight": "1.3"})
                                 ]
                             )
                         ]
                     ),
 
-                    # Clean Rendering Target Viewport
+                    # Main Dynamic Data Viewport Workspace
                     dbc.Col(
-                        width=9,
+                        xs={"size": 12, "order": "last"},
+                        md={"size": 8, "order": "last"},
+                        lg={"size": 9, "order": "last"},
                         children=[
-                            html.Div(id="dashboard-viewport", style={"backgroundColor": BG_CARD, "padding": "30px", "borderRadius": "8px", "boxShadow": "0 4px 15px rgba(0,0,0,0.3)", "border": "1px solid #2A3457", "minHeight": "75vh"})
+                            html.Div(id="dashboard-viewport", style={"backgroundColor": BG_CARD, "padding": "20px", "borderRadius": "8px", "boxShadow": "0 4px 15px rgba(0,0,0,0.3)", "border": "1px solid #2A3457", "minHeight": "75vh"})
                         ]
                     )
                 ])
             ]
         ),
-        
-        html.Footer(
-            dbc.Container(
-                dbc.Row([
-                    dbc.Col(html.P("Platform Audit Status: Sealed Operational Traceability Base | Active Timeline Target: Horizon 2026", className="text-center text-muted small m-0 py-3")),
-                ]),
-                fluid=True
-            ),
-            style={"backgroundColor": BG_CARD, "borderTop": "1px solid #2A3457", "marginTop": "40px"}
-        ),
     ]
 )
 
 # =============================================================================
-# 3. COMPONENT VIEW CONTROLLERS (TRACEABLE TO STRATEGIC ADVISORY REPORT)
+# 3. COMPONENT VIEW CONTROLLERS
 # =============================================================================
 def render_compliance_control_tower():
-    # Fix 1: Completely restructured into a precise layout timeline to solve clipped text and overlapping strings
     fig_timeline = go.Figure()
     
     dates = ["2024-09-14", "2026-02-05", "2026-12-31"]
-    labels = ["Saudi Arabia KSA<br>PDPL Grace Expired", "Sultanate of Oman<br>PDPL Grace Expired", "Horizon 2026 Scope<br>Active Strategy Boundary"]
+    labels = ["KSA PDPL<br>Expired", "Oman PDPL<br>Expired", "Horizon 2026<br>Boundary"]
     colors = [COLOR_CRIT, COLOR_CRIT, ACCENT_CYAN]
     
     fig_timeline.add_trace(go.Scatter(
         x=dates,
         y=[0, 0, 0],
         mode="markers+text",
-        marker=dict(size=20, color=colors, symbol="diamond", line=dict(color=TEXT_LIGHT, width=1)),
+        marker=dict(size=16, color=colors, symbol="diamond", line=dict(color=TEXT_LIGHT, width=1)),
         text=labels,
         textposition="top center",
-        textfont=dict(color=TEXT_LIGHT, size=11, family="Segoe UI")
+        textfont=dict(color=TEXT_LIGHT, size=10, family="Segoe UI")
     ))
     
     fig_timeline.update_layout(
-        title=dict(text="Statutory Enforcement Milestone Timeline [Verified Fact]", font=dict(color=TEXT_LIGHT, size=14), x=0.01),
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        xaxis=dict(showgrid=True, gridcolor="#2A3457", type="date", range=["2024-04-01", "2027-04-01"], side="bottom"),
-        yaxis=dict(showgrid=False, showticklabels=False, range=[-0.5, 0.8]),
-        margin=dict(l=40, r=40, t=90, b=40),
-        height=240
+        xaxis=dict(showgrid=True, gridcolor="#2A3457", type="date", range=["2024-02-01", "2027-04-01"], tickfont=dict(size=9)),
+        yaxis=dict(showgrid=False, showticklabels=False, range=[-0.4, 0.6]),
+        margin=dict(l=15, r=15, t=20, b=20),
+        height=180,
+        autosize=True
     )
 
     return html.Div([
-        html.H3("COMPLIANCE CONTROL TOWER", style={"fontWeight": "bold", "color": ACCENT_CYAN}),
-        html.P("Active administrative enforcement monitoring and balance-sheet exposure values.", style={"color": TEXT_READABLE, "fontSize": "0.9rem"}),
-        html.Hr(style={"borderColor": "#2A3457"}),
-        
-        dbc.Row([
-            dbc.Col(width=4, children=[
-                html.Div(style={"backgroundColor": "#232D4B", "padding": "20px", "borderRadius": "6px", "borderLeft": f"5px solid {COLOR_CRIT}"}, children=[
-                    html.H6("MAX STATUTORY FINES: KSA", style={"color": TEXT_READABLE, "fontSize": "0.8rem", "margin": "0"}),
-                    html.H2("SAR 5.0M", style={"fontWeight": "bold", "color": TEXT_LIGHT, "marginTop": "5px"}),
-                    html.Span("[Verified Fact] Royal Decree M/19 [cite: 212]", style={"fontSize": "0.7rem", "color": COLOR_OK})
-                ])
-            ]),
-            dbc.Col(width=4, children=[
-                html.Div(style={"backgroundColor": "#232D4B", "padding": "20px", "borderRadius": "6px", "borderLeft": f"5px solid {COLOR_CRIT}"}, children=[
-                    html.H6("MAX STATUTORY FINES: QATAR", style={"color": TEXT_READABLE, "fontSize": "0.8rem", "margin": "0"}),
-                    html.H2("QAR 5.0M", style={"fontWeight": "bold", "color": TEXT_LIGHT, "marginTop": "5px"}),
-                    html.Span("[Verified Fact] Privacy Law No.13 [cite: 73, 225]", style={"fontSize": "0.7rem", "color": COLOR_OK})
-                ])
-            ]),
-            dbc.Col(width=4, children=[
-                html.Div(style={"backgroundColor": "#232D4B", "padding": "20px", "borderRadius": "6px", "borderLeft": f"5px solid {COLOR_HIGH}"}, children=[
-                    html.H6(enforcement_data["Metric"].upper(), style={"color": TEXT_READABLE, "fontSize": "0.8rem", "margin": "0"}),
-                    html.H2(f"{enforcement_data['Value']} Decisions", style={"fontWeight": "bold", "color": TEXT_LIGHT, "marginTop": "5px"}),
-                    html.Span(enforcement_data["Tier"] + " [cite: 69, 70]", style={"fontSize": "0.7rem", "color": ACCENT_CYAN})
-                ])
-            ]),
-        ], className="mb-4"),
-        
-        dbc.Row([
-            dbc.Col(width=12, children=[
-                dcc.Graph(figure=fig_timeline, config={"displayModeBar": False})
+        # Executive Summary Panel (Required Dashboard Component)
+        html.Div(style={"backgroundColor": "#131C38", "padding": "20px", "borderRadius": "8px", "border": "1px solid #2A3457", "marginBottom": "20px"}, children=[
+            html.H5("EXECUTIVE SUMMARY PANEL", style={"fontWeight": "bold", "color": ACCENT_CYAN, "fontSize": "1rem", "letterSpacing": "0.5px"}),
+            dbc.Row([
+                dbc.Col(xs=12, sm=6, children=[
+                    html.Div([html.Strong("Project Scope: ", style={"color": TEXT_READABLE}), html.Span("6 Target GCC Jurisdictions (UAE, KSA, Qatar, Bahrain, Kuwait, Oman)[cite: 1]")]),
+                    html.Div([html.Strong("Temporal Focus: ", style={"color": TEXT_READABLE}), html.Span("Active through Horizon 2026[cite: 1]")])
+                ], style={"fontSize": "0.85rem", "lineHeight": "1.6"}),
+                dbc.Col(xs=12, sm=6, children=[
+                    html.Div([html.Strong("Coverage Matrix: ", style={"color": TEXT_READABLE}), html.Span("Data Residency, Sovereignty Clouds, & AI Auditing Laws[cite: 1]")]),
+                    html.Div([html.Strong("Confidence Classification: ", style={"color": TEXT_READABLE}), html.Span("Regulated Convergence Range (Moderate to High)[cite: 1]")])
+                ], style={"fontSize": "0.85rem", "lineHeight": "1.6"})
             ])
-        ], className="mb-4"),
+        ]),
 
-        html.H5("Active Penalty Boundary Threshold Frameworks", style={"fontWeight": "600", "fontSize": "1.1rem", "color": TEXT_LIGHT}),
-        dash_table.DataTable(
-            data=penalty_data,
-            columns=[{"name": i, "id": i} for i in ["Country", "Cap", "Authority", "Tier"]],
-            style_header={"backgroundColor": "#232D4B", "fontWeight": "bold", "color": TEXT_LIGHT, "border": "1px solid #2A3457"},
-            style_cell={"backgroundColor": BG_CARD, "color": TEXT_LIGHT, "border": "1px solid #2A3457", "padding": "10px", "textAlign": "left", "fontSize": "0.85rem"}
-        )
+        html.H4("COMPLIANCE CONTROL TOWER", style={"fontWeight": "bold", "color": ACCENT_CYAN}),
+        html.P("Active administrative enforcement monitoring and balance-sheet exposure values.", style={"color": TEXT_READABLE, "fontSize": "0.85rem"}),
+        html.Hr(style={"borderColor": "#2A3457", "marginTop": "10px", "marginBottom": "15px"}),
+        
+        dbc.Row([
+            dbc.Col(xs=12, sm=6, md=4, className="mb-3", children=[
+                html.Div(style={"backgroundColor": "#232D4B", "padding": "15px", "borderRadius": "6px", "borderLeft": f"5px solid {COLOR_CRIT}"}, children=[
+                    html.H6("MAX STATUTORY FINES: KSA", style={"color": TEXT_READABLE, "fontSize": "0.75rem", "margin": "0"}),
+                    html.H3("SAR 5.0M", style={"fontWeight": "bold", "color": TEXT_LIGHT, "marginTop": "4px", "fontSize": "1.4rem"}),
+                    html.Span("[Verified Fact] Royal Decree M/19[cite: 1]", style={"fontSize": "0.65rem", "color": COLOR_OK})
+                ])
+            ]),
+            dbc.Col(xs=12, sm=6, md=4, className="mb-3", children=[
+                html.Div(style={"backgroundColor": "#232D4B", "padding": "15px", "borderRadius": "6px", "borderLeft": f"5px solid {COLOR_CRIT}"}, children=[
+                    html.H6("MAX STATUTORY FINES: QATAR", style={"color": TEXT_READABLE, "fontSize": "0.75rem", "margin": "0"}),
+                    html.H3("QAR 5.0M", style={"fontWeight": "bold", "color": TEXT_LIGHT, "marginTop": "4px", "fontSize": "1.4rem"}),
+                    html.Span("[Verified Fact] Privacy Law No.13[cite: 1]", style={"fontSize": "0.65rem", "color": COLOR_OK})
+                ])
+            ]),
+            dbc.Col(xs=12, sm=12, md=4, className="mb-3", children=[
+                html.Div(style={"backgroundColor": "#232D4B", "padding": "15px", "borderRadius": "6px", "borderLeft": f"5px solid {COLOR_HIGH}"}, children=[
+                    html.H6(enforcement_data["Metric"].upper(), style={"color": TEXT_READABLE, "fontSize": "0.75rem", "margin": "0"}),
+                    html.H3(f"{enforcement_data['Value']} Decisions", style={"fontWeight": "bold", "color": TEXT_LIGHT, "marginTop": "4px", "fontSize": "1.4rem"}),
+                    html.Span(enforcement_data["Tier"] + "[cite: 1]", style={"fontSize": "0.65rem", "color": ACCENT_CYAN})
+                ])
+            ]),
+        ]),
+        
+        html.Div(style={"backgroundColor": "#131C38", "padding": "10px", "borderRadius": "6px", "marginBottom": "20px", "border": "1px solid #2A3457"}, children=[
+            html.Div("Statutory Enforcement Milestone Timeline [Verified Fact]", style={"color": TEXT_LIGHT, "fontSize": "0.9rem", "fontWeight": "600", "paddingLeft": "5px", "paddingBottom": "5px"}),
+            dcc.Graph(figure=fig_timeline, config={"displayModeBar": False}, style={"width": "100%"})
+        ]),
+
+        html.H6("Active Penalty Boundary Threshold Frameworks", style={"fontWeight": "600", "fontSize": "0.95rem", "color": TEXT_LIGHT, "marginBottom": "10px"}),
+        html.Div(style={"overflowX": "auto", "borderRadius": "6px", "border": "1px solid #2A3457"}, children=[
+            dash_table.DataTable(
+                data=penalty_data,
+                columns=[{"name": i, "id": i} for i in ["Country", "Cap", "Authority", "Tier"]],
+                style_header={"backgroundColor": "#232D4B", "fontWeight": "bold", "color": TEXT_LIGHT, "border": "1px solid #2A3457", "fontSize": "0.8rem"},
+                style_cell={"backgroundColor": BG_CARD, "color": TEXT_LIGHT, "border": "1px solid #2A3457", "padding": "8px", "textAlign": "left", "fontSize": "0.75rem", "minWidth": "100px"}
+            )
+        ])
     ])
 
 def render_accessibility_heatmap_view():
@@ -255,66 +281,67 @@ def render_accessibility_heatmap_view():
         y="Score",
         color="Accessibility",
         color_discrete_map={"High": COLOR_OK, "Moderate": COLOR_HIGH, "Low": COLOR_CRIT},
-        title="Market Entry Accessibility Grading Matrix [Tier E Analyst Inference]",
         labels={"Score": "Accessibility Tier Weight"},
         template="plotly_dark"
     )
     fig_bar.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        yaxis=dict(tickvals=[1, 2, 3], ticktext=["Low Boundary", "Moderate", "High Favorable"]),
-        xaxis=dict(showgrid=False),
-        margin=dict(l=20, r=20, t=95, b=20),
-        height=320
+        yaxis=dict(tickvals=[1, 2, 3], ticktext=["Low", "Moderate", "High"], tickfont=dict(size=9)),
+        xaxis=dict(showgrid=False, tickfont=dict(size=9), title=None),
+        margin=dict(l=10, r=10, t=15, b=10),
+        height=240,
+        showlegend=False,
+        autosize=True
     )
 
     return html.Div([
-        html.H3("REGIONAL ACCESSIBILITY & INFRASTRUCTURE FEASIBILITY", style={"fontWeight": "bold", "color": ACCENT_CYAN}),
-        html.P("Geographic evaluation framework mapping core infrastructure nodes against operational friction points.", style={"color": TEXT_READABLE, "fontSize": "0.9rem"}),
+        html.H4("REGIONAL ACCESSIBILITY & FEASIBILITY", style={"fontWeight": "bold", "color": ACCENT_CYAN}),
+        html.P("Geographic evaluation framework mapping core infrastructure nodes.", style={"color": TEXT_READABLE, "fontSize": "0.85rem"}),
         html.Div([
-            html.Span("⚠️ ATTENTION: ", style={"color": COLOR_HIGH, "fontWeight": "bold"}),
-            html.Span("Accessibility Grades represent analytical syntheses derived from regulatory complexity burdens and observed infrastructure traits[cite: 103, 257]. They are not direct measurements.")
-        ], style={"backgroundColor": "#2C2230", "padding": "12px", "borderRadius": "4px", "fontSize": "0.8rem", "border": "1px solid #5A3E2B", "marginBottom": "20px"}),
+            html.Span("⚠️ ATTENTION: ", style={"color": COLOR_HIGH, "fontWeight": "bold", "fontSize": "0.75rem"}),
+            html.Span("Accessibility Grades represent analytical syntheses derived from regulatory complexity burdens and observed infrastructure traits[cite: 1]. They are not direct measurements.", style={"fontSize": "0.75rem"})
+        ], style={"backgroundColor": "#2C2230", "padding": "10px", "borderRadius": "4px", "border": "1px solid #5A3E2B", "marginBottom": "15px"}),
         
-        dbc.Row([
-            dbc.Col(width=12, children=[
-                dcc.Graph(figure=fig_bar, config={"displayModeBar": False})
-            ])
-        ], className="mb-4"),
+        html.Div(style={"backgroundColor": "#131C38", "padding": "10px", "borderRadius": "6px", "marginBottom": "20px", "border": "1px solid #2A3457"}, children=[
+            html.Div("Market Entry Accessibility Grading Matrix [Tier E Analyst Inference]", style={"color": TEXT_LIGHT, "fontSize": "0.9rem", "fontWeight": "600", "paddingBottom": "5px"}),
+            dcc.Graph(figure=fig_bar, config={"displayModeBar": False}, style={"width": "100%"})
+        ]),
 
-        html.H5("Systematic Feasibility Index & Data Routing Requirements", style={"fontWeight": "600", "fontSize": "1.1rem", "color": TEXT_LIGHT}),
-        dash_table.DataTable(
-            data=feasibility_matrix,
-            columns=[
-                {"name": "Country", "id": "Country"},
-                {"name": "Accessibility Grade", "id": "Accessibility"},
-                {"name": "Sovereign Cloud State", "id": "Sovereign_Cloud"},
-                {"name": "Primary Friction Point", "id": "Friction"},
-                {"name": "Recommended Deployment", "id": "Deployment"}
-            ],
-            style_header={"backgroundColor": "#232D4B", "fontWeight": "bold", "color": TEXT_LIGHT, "border": "1px solid #2A3457"},
-            style_cell={"backgroundColor": BG_CARD, "color": TEXT_LIGHT, "border": "1px solid #2A3457", "padding": "12px", "textAlign": "left", "fontSize": "0.8rem", "whiteSpace": "normal"},
-            style_data_conditional=[
-                {"if": {"column_id": "Accessibility", "filter_query": "{Accessibility} eq 'High'"}, "color": COLOR_OK, "fontWeight": "bold"},
-                {"if": {"column_id": "Accessibility", "filter_query": "{Accessibility} eq 'Moderate'"}, "color": COLOR_HIGH, "fontWeight": "bold"},
-                {"if": {"column_id": "Accessibility", "filter_query": "{Accessibility} eq 'Low'"}, "color": COLOR_CRIT, "fontWeight": "bold"}
-            ],
-            page_size=6
-        )
+        html.H6("Systematic Feasibility Index & Data Routing Requirements", style={"fontWeight": "600", "fontSize": "0.95rem", "color": TEXT_LIGHT, "marginBottom": "10px"}),
+        html.Div(style={"overflowX": "auto", "borderRadius": "6px", "border": "1px solid #2A3457"}, children=[
+            dash_table.DataTable(
+                data=feasibility_matrix,
+                columns=[
+                    {"name": "Country", "id": "Country"},
+                    {"name": "Accessibility Grade", "id": "Accessibility"},
+                    {"name": "Sovereign Cloud State", "id": "Sovereign_Cloud"},
+                    {"name": "Primary Friction Point", "id": "Friction"},
+                    {"name": "Recommended Deployment", "id": "Deployment"}
+                ],
+                style_header={"backgroundColor": "#232D4B", "fontWeight": "bold", "color": TEXT_LIGHT, "border": "1px solid #2A3457", "fontSize": "0.8rem"},
+                style_cell={"backgroundColor": BG_CARD, "color": TEXT_LIGHT, "border": "1px solid #2A3457", "padding": "10px", "textAlign": "left", "fontSize": "0.75rem", "whiteSpace": "normal", "minWidth": "140px"},
+                style_data_conditional=[
+                    {"if": {"column_id": "Accessibility", "filter_query": "{Accessibility} eq 'High'"}, "color": COLOR_OK, "fontWeight": "bold"},
+                    {"if": {"column_id": "Accessibility", "filter_query": "{Accessibility} eq 'Moderate'"}, "color": COLOR_HIGH, "fontWeight": "bold"},
+                    {"if": {"column_id": "Accessibility", "filter_query": "{Accessibility} eq 'Low'"}, "color": COLOR_CRIT, "fontWeight": "bold"}
+                ],
+                page_size=6
+            )
+        ])
     ])
 
 def render_vertical_appraisals_view():
-    # Fix 2: Applied explicit string offsets and custom text positions to separate stacked indicators
     fig_bubble = go.Figure()
     
     positions = {
         "Banking & Finance": "top center",
-        "Healthcare": "bottom center", # Offset position to resolve overlapping text bugs
+        "Healthcare": "bottom center", 
         "Government & Defense": "top center",
-        "Telecommunications": "top left" # Offset left to prevent bleeding past the right axis border
+        "Telecommunications": "top left"
     }
     
-    sizes = {"Banking & Finance": 45, "Government & Defense": 35, "Telecommunications": 25, "Healthcare": 15}
+    sizes = {"Banking & Finance": 35, "Government & Defense": 28, "Telecommunications": 20, "Healthcare": 14}
     colors = {"Banking & Finance": ACCENT_CYAN, "Government & Defense": COLOR_HIGH, "Telecommunications": COLOR_OK, "Healthcare": COLOR_CRIT}
 
     for idx, row in df_vertical.iterrows():
@@ -327,101 +354,105 @@ def render_vertical_appraisals_view():
             marker=dict(size=[sizes[ind]], color=colors[ind], line=dict(color=TEXT_LIGHT, width=1)),
             text=[ind],
             textposition=positions[ind],
-            textfont=dict(color=TEXT_LIGHT, size=11, family="Segoe UI")
+            textfont=dict(color=TEXT_LIGHT, size=10, family="Segoe UI")
         ))
 
+    # FIX: Corrected Title layout parameters to support modern syntax and prevent crashing
     fig_bubble.update_layout(
-        title=dict(text="Procurement Vector Map: Restrictions vs Overheads [Tier E]", font=dict(color=TEXT_LIGHT, size=13)),
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        xaxis=dict(title="Hosting Restrictions", gridcolor="#2A3457", range=[-0.5, 3.5], showticklabels=True),
-        yaxis=dict(title="Transparency Overhead", gridcolor="#2A3457", range=[-0.5, 3.5]),
-        margin=dict(l=40, r=60, t=110, b=40), # Added breathing margin at the top and right boundaries
-        height=360,
-        showlegend=True
+        xaxis=dict(title=dict(text="Hosting Restrictions", font=dict(size=11, color=TEXT_LIGHT)), gridcolor="#2A3457", range=[-0.7, 3.7], tickfont=dict(size=9)),
+        yaxis=dict(title=dict(text="Transparency Overhead", font=dict(size=11, color=TEXT_LIGHT)), gridcolor="#2A3457", range=[-0.7, 3.7], tickfont=dict(size=9)),
+        margin=dict(l=15, r=15, t=25, b=15),
+        height=280,
+        showlegend=False,
+        autosize=True
     )
 
     return html.Div([
-        html.H3("VERTICAL SECTOR VALUATION HIERARCHY", style={"fontWeight": "bold", "color": ACCENT_CYAN}),
-        html.P("Priority ordering based strictly on sovereign restrictions, procurement capacity, and administrative overheads[cite: 107].", style={"color": TEXT_READABLE, "fontSize": "0.9rem"}),
-        html.Hr(style={"borderColor": "#2A3457"}),
+        html.H4("VERTICAL SECTOR VALUATION HIERARCHY", style={"fontWeight": "bold", "color": ACCENT_CYAN}),
+        html.P("Priority ordering based strictly on sovereign restrictions and administrative overheads[cite: 1].", style={"color": TEXT_READABLE, "fontSize": "0.85rem"}),
+        html.Hr(style={"borderColor": "#2A3457", "marginTop": "10px", "marginBottom": "15px"}),
 
-        dbc.Row([
-            dbc.Col(width=12, children=[
-                dcc.Graph(figure=fig_bubble, config={"displayModeBar": False})
-            ])
-        ], className="mb-4"),
+        html.Div(style={"backgroundColor": "#131C38", "padding": "10px", "borderRadius": "6px", "marginBottom": "20px", "border": "1px solid #2A3457"}, children=[
+            html.Div("Procurement Vector Map: Restrictions vs Overheads [Tier E]", style={"color": TEXT_LIGHT, "fontSize": "0.9rem", "fontWeight": "600", "paddingBottom": "5px"}),
+            dcc.Graph(figure=fig_bubble, config={"displayModeBar": False}, style={"width": "100%"})
+        ]),
 
-        html.H5("Sector Valuation Priorities & Commercial Logic", style={"fontWeight": "600", "fontSize": "1.1rem", "color": TEXT_LIGHT}),
-        dash_table.DataTable(
-            data=vertical_data,
-            columns=[
-                {"name": "Priority Rank", "id": "Rank"},
-                {"name": "Vertical Target", "id": "Industry"},
-                {"name": "Sovereign Hosting Boundary", "id": "Hosting_Restrictions"},
-                {"name": "Algorithmic Transparency Overhead", "id": "Transparency_Overhead"},
-                {"name": "Commercial Rationale", "id": "Rationale"}
-            ],
-            style_header={"backgroundColor": "#232D4B", "fontWeight": "bold", "color": TEXT_LIGHT, "border": "1px solid #2A3457"},
-            style_cell={"backgroundColor": BG_CARD, "color": TEXT_LIGHT, "border": "1px solid #2A3457", "padding": "12px", "textAlign": "left", "fontSize": "0.85rem"},
-            sort_action="native"
-        )
+        html.H6("Sector Valuation Priorities & Commercial Logic", style={"fontWeight": "600", "fontSize": "0.95rem", "color": TEXT_LIGHT, "marginBottom": "10px"}),
+        html.Div(style={"overflowX": "auto", "borderRadius": "6px", "border": "1px solid #2A3457"}, children=[
+            dash_table.DataTable(
+                data=vertical_data,
+                columns=[
+                    {"name": "Priority Rank", "id": "Rank"},
+                    {"name": "Vertical Target", "id": "Industry"},
+                    {"name": "Sovereign Hosting Boundary", "id": "Hosting_Restrictions"},
+                    {"name": "Algorithmic Transparency Overhead", "id": "Transparency_Overhead"},
+                    {"name": "Commercial Rationale", "id": "Rationale"}
+                ],
+                style_header={"backgroundColor": "#232D4B", "fontWeight": "bold", "color": TEXT_LIGHT, "border": "1px solid #2A3457", "fontSize": "0.8rem"},
+                style_cell={"backgroundColor": BG_CARD, "color": TEXT_LIGHT, "border": "1px solid #2A3457", "padding": "10px", "textAlign": "left", "fontSize": "0.75rem", "minWidth": "110px", "whiteSpace": "normal"},
+                sort_action="native"
+            )
+        ])
     ])
 
 def render_risk_matrix_view():
     return html.Div([
-        html.H3("STRATEGIC RISK & RESPONSE ARCHITECTURE", style={"fontWeight": "bold", "color": ACCENT_CYAN}),
-        html.P("Operational threats matched strictly to their evidence-linked infrastructure mitigating paths.", style={"color": TEXT_READABLE, "fontSize": "0.9rem"}),
-        html.Hr(style={"borderColor": "#2A3457"}),
+        html.H4("STRATEGIC RISK & RESPONSE ARCHITECTURE", style={"fontWeight": "bold", "color": ACCENT_CYAN}),
+        html.P("Operational threats matched strictly to their evidence-linked infrastructure mitigating paths.", style={"color": TEXT_READABLE, "fontSize": "0.85rem"}),
+        html.Hr(style={"borderColor": "#2A3457", "marginTop": "10px", "marginBottom": "15px"}),
 
         dbc.Row([
             dbc.Col(width=12, children=[
                 html.Div(
-                    style={"backgroundColor": "#232D4B", "padding": "20px", "borderRadius": "6px", "border": "1px solid #2A3457", "marginBottom": "25px"},
+                    style={"backgroundColor": "#232D4B", "padding": "15px", "borderRadius": "6px", "border": "1px solid #2A3457", "marginBottom": "15px"},
                     children=[
-                        html.H5("🛡️ Dynamic Risk Infrastructure Playbook", style={"color": ACCENT_CYAN, "fontWeight": "bold"}),
-                        html.P("Select a row in the compliance intelligence table below to review the corresponding tactical mitigation script.", style={"color": TEXT_LIGHT, "margin": "0", "fontSize": "0.85rem"})
+                        html.H5("🛡️ Dynamic Risk Infrastructure Playbook", style={"color": ACCENT_CYAN, "fontWeight": "bold", "fontSize": "1rem"}),
+                        html.P("Select a row in the compliance intelligence table below to review the corresponding tactical mitigation script.", style={"color": TEXT_LIGHT, "margin": "0", "fontSize": "0.8rem"})
                     ]
                 )
             ])
         ]),
 
-        dash_table.DataTable(
-            id="interactive-risk-table",
-            data=risk_matrix,
-            columns=[
-                {"name": "Identified Risk Matrix Target", "id": "Risk"},
-                {"name": "Impact Level", "id": "Impact"},
-                {"name": "Probability Matrix", "id": "Probability"},
-                {"name": "Evidentiary Strength Class", "id": "Tier"}
-            ],
-            style_header={"backgroundColor": "#232D4B", "fontWeight": "bold", "color": TEXT_LIGHT, "border": "1px solid #2A3457"},
-            style_cell={"backgroundColor": BG_CARD, "color": TEXT_LIGHT, "border": "1px solid #2A3457", "padding": "14px", "textAlign": "left", "fontSize": "0.85rem"},
-            style_data_conditional=[
-                {"if": {"column_id": "Impact", "filter_query": "{Impact} eq 'Critical'"}, "color": COLOR_CRIT, "fontWeight": "bold"},
-                {"if": {"column_id": "Impact", "filter_query": "{Impact} eq 'High'"}, "color": COLOR_HIGH, "fontWeight": "bold"}
-            ],
-            row_selectable="single",
-            selected_rows=[0]
-        ),
+        html.Div(style={"overflowX": "auto", "borderRadius": "6px", "border": "1px solid #2A3457"}, children=[
+            dash_table.DataTable(
+                id="interactive-risk-table",
+                data=risk_matrix,
+                columns=[
+                    {"name": "Identified Risk Matrix Target", "id": "Risk"},
+                    {"name": "Impact Level", "id": "Impact"},
+                    {"name": "Probability Matrix", "id": "Probability"},
+                    {"name": "Evidentiary Strength Class", "id": "Tier"}
+                ],
+                style_header={"backgroundColor": "#232D4B", "fontWeight": "bold", "color": TEXT_LIGHT, "border": "1px solid #2A3457", "fontSize": "0.8rem"},
+                style_cell={"backgroundColor": BG_CARD, "color": TEXT_LIGHT, "border": "1px solid #2A3457", "padding": "12px", "textAlign": "left", "fontSize": "0.75rem", "minWidth": "120px"},
+                style_data_conditional=[
+                    {"if": {"column_id": "Impact", "filter_query": "{Impact} eq 'Critical'"}, "color": COLOR_CRIT, "fontWeight": "bold"},
+                    {"if": {"column_id": "Impact", "filter_query": "{Impact} eq 'High'"}, "color": COLOR_HIGH, "fontWeight": "bold"}
+                ],
+                row_selectable="single",
+                selected_rows=[0]
+            )
+        ]),
 
-        html.Div(id="risk-mitigation-overlay-panel", className="mt-4")
+        html.Div(id="risk-mitigation-overlay-panel", className="mt-3")
     ])
 
 def render_intelligence_gaps_view():
     return html.Div([
-        html.H3("REGULATORY UNCERTAINTIES & VERIFIED DATA GAPS INDEX", style={"fontWeight": "bold", "color": COLOR_HIGH}),
-        html.P("Mandatory transparency index reporting legislative variables and market parameters omitted to protect from corporate liability.", style={"color": TEXT_READABLE, "fontSize": "0.9rem"}),
-        html.Hr(style={"borderColor": "#2A3457"}),
+        html.H4("REGULATORY UNCERTAINTIES & DATA GAPS INDEX", style={"fontWeight": "bold", "color": COLOR_HIGH}),
+        html.P("Omitted to protect from corporate liability.", style={"color": TEXT_READABLE, "fontSize": "0.85rem"}),
+        html.Hr(style={"borderColor": "#2A3457", "marginTop": "10px", "marginBottom": "15px"}),
 
         dbc.Row([
             dbc.Col(width=12, children=[
                 html.Div(
-                    style={"backgroundColor": "#311E26", "padding": "20px", "borderRadius": "6px", "border": f"1px solid {TEXT_MUTED}", "marginBottom": "25px"},
+                    style={"backgroundColor": "#311E26", "padding": "15px", "borderRadius": "6px", "border": f"1px solid {TEXT_MUTED}", "marginBottom": "20px"},
                     children=[
-                        html.H5("🚫 BAN ON SYSTEMIC FABRICATION / ESTIMATIONS", style={"color": TEXT_LIGHT, "fontWeight": "bold"}),
-                        html.P("In strict compliance with core architecture visualization rules, competitor financial metrics (revenues, valuations, exact headcounts) are entirely withheld from display below as no verified data fields exist in the source texts[cite: 203].", className="m-0 text-white-50", style={"fontSize": "0.85rem"})
+                        html.H6("🚫 BAN ON SYSTEMIC FABRICATION / ESTIMATIONS", style={"color": TEXT_LIGHT, "fontWeight": "bold", "fontSize": "0.9rem"}),
+                        html.P("In strict compliance with core architecture visualization rules, competitor financial metrics (revenues, valuations, exact headcounts) are entirely withheld from display below as no verified data fields exist in the source texts[cite: 1].", className="m-0 text-white-50", style={"fontSize": "0.75rem"})
                     ]
                 )
             ])
@@ -430,46 +461,50 @@ def render_intelligence_gaps_view():
         dbc.Row(
             children=[
                 dbc.Col(
-                    width=6,
+                    xs=12, sm=12, md=6, className="mb-3",
                     children=[
                         html.Div(
-                            style={"backgroundColor": "#1A233A", "padding": "20px", "borderRadius": "6px", "border": "1px solid #2A3457", "height": "100%"},
+                            style={"backgroundColor": "#1A233A", "padding": "15px", "borderRadius": "6px", "border": "1px solid #2A3457", "height": "100%"},
                             children=[
-                                html.H6(f"🚨 {gap['Parameter'].upper()}", style={"color": COLOR_HIGH, "fontWeight": "bold"}),
+                                html.H6(f"🚨 {gap['Parameter'].upper()}", style={"color": COLOR_HIGH, "fontWeight": "bold", "fontSize": "0.85rem"}),
                                 html.Div([
-                                    html.Span("Jurisdiction Node: ", style={"color": TEXT_READABLE, "fontSize": "0.8rem"}),
-                                    html.Span(gap["Jurisdiction"], style={"fontWeight": "600", "color": TEXT_LIGHT})
+                                    html.Span("Jurisdiction: ", style={"color": TEXT_READABLE, "fontSize": "0.75rem"}),
+                                    html.Span(gap["Jurisdiction"], style={"fontWeight": "600", "color": TEXT_LIGHT, "fontSize": "0.75rem"})
                                 ], className="mb-1"),
                                 html.Div([
-                                    html.Span("System Status: ", style={"color": TEXT_READABLE, "fontSize": "0.8rem"}),
-                                    # Fix 1: Safe badge syntax fix applied natively across gaps arrays
-                                    dbc.Badge(gap["Status"], color="danger", className="ms-1 px-2 py-1", style={"fontSize": "0.75rem"})
+                                    html.Span("System Status: ", style={"color": TEXT_READABLE, "fontSize": "0.75rem"}),
+                                    dbc.Badge(gap["Status"], color="danger", className="ms-1 px-2 py-1", style={"fontSize": "0.65rem"})
                                 ], className="mb-2"),
-                                html.P(gap["Details"], style={"fontSize": "0.85rem", "lineHeight": "1.4", "color": TEXT_LIGHT, "margin": "0"})
+                                html.P(gap["Details"], style={"fontSize": "0.8rem", "lineHeight": "1.3", "color": TEXT_LIGHT, "margin": "0"})
                             ]
                         )
-                    ],
-                    className="mb-3"
+                    ]
                 ) for gap in intelligence_gaps
             ]
         ),
         
+        # Source Transparency Data Panel (Required Dashboard Component)
         html.Div(
-            style={"backgroundColor": BG_DARK, "padding": "20px", "borderRadius": "6px", "border": "1px solid #2A3457", "marginTop": "20px"},
+            style={"backgroundColor": BG_DARK, "padding": "15px", "borderRadius": "6px", "border": "1px solid #2A3457", "marginTop": "15px"},
             children=[
-                html.H5("📋 Source Identification Catalogue Registry", style={"fontWeight": "bold", "fontSize": "1rem", "color": ACCENT_CYAN}),
-                html.Ol([
-                    html.Li("Saudi Arabia Personal Data Protection Law (PDPL): Royal Decree No. M/19, enacted Sept 14, 2023[cite: 212].", style={"fontSize": "0.8rem", "color": "rgba(255,255,255,0.7)"}),
-                    html.Li("Oman Personal Data Protection Law (PDPL): Royal Decree No. 6/2022, expired Feb 5, 2026[cite: 219].", style={"fontSize": "0.8rem", "color": "rgba(255,255,255,0.7)"}),
-                    html.Li("Kuwait Cloud Computing Regulatory Framework: Resolution No. 112 of 2021 (CITRA)[cite: 217].", style={"fontSize": "0.8rem", "color": "rgba(255,255,255,0.7)"}),
-                    html.Li("DIFC Regulation 10 - AI and Automated Decision-Making Standard Framework[cite: 215].", style={"fontSize": "0.8rem", "color": "rgba(255,255,255,0.7)"})
-                ], className="mt-2")
+                html.H5("📋 Data Source Panel & Evidence Transparency Registry", style={"fontWeight": "bold", "fontSize": "0.9rem", "color": ACCENT_CYAN}),
+                html.P("Traceability ledger mapping primary and secondary source materials mapped to active visualization pipelines[cite: 1].", style={"fontSize": "0.75rem", "color": TEXT_READABLE}),
+                html.Div(style={"overflowX": "auto"}, children=[
+                    dash_table.DataTable(
+                        data=source_registry,
+                        columns=[{"name": i, "id": i} for i in ["ID", "Title", "Type", "Authority", "Tier"]],
+                        style_header={"backgroundColor": "#232D4B", "fontWeight": "bold", "color": TEXT_LIGHT, "border": "1px solid #2A3457", "fontSize": "0.8rem"},
+                        style_cell={"backgroundColor": BG_CARD, "color": TEXT_LIGHT, "border": "1px solid #2A3457", "padding": "8px", "textAlign": "left", "fontSize": "0.75rem", "minWidth": "100px", "whiteSpace": "normal"},
+                        filter_action="native",
+                        sort_action="native"
+                    )
+                ])
             ]
         )
     ])
 
 # =============================================================================
-# 4. MASTER ROUTER & SIDEBAR CONTROLLERS (WITH ROBUST FALLBACK HANDLING)
+# 4. MASTER ROUTER & SIDEBAR CONTROLLERS
 # =============================================================================
 
 @app.callback(
@@ -490,8 +525,6 @@ def routing_switchboard_engine(pathname):
         return render_risk_matrix_view(), False, False, False, True, False
     elif pathname == "/gaps":
         return render_intelligence_gaps_view(), False, False, False, False, True
-    elif pathname == "/control-tower":
-        return render_compliance_control_tower(), True, False, False, False, False
     else:
         return render_compliance_control_tower(), True, False, False, False, False
 
@@ -502,19 +535,19 @@ def routing_switchboard_engine(pathname):
 )
 def dynamic_risk_overlay_extractor(selected_rows):
     if not selected_rows:
-        return html.Div("Select an active row above to investigate auditing targets.", className="text-muted small mt-2")
+        return html.Div("Select an active row above to investigate auditing targets.", className="text-muted small mt-2", style={"fontSize": "0.8rem"})
     
     selected_idx = selected_rows[0]
     row_data = risk_matrix[selected_idx]
     
     return html.Div(
-        style={"backgroundColor": "#172237", "padding": "25px", "borderRadius": "6px", "border": f"2px solid {ACCENT_CYAN}"},
+        style={"backgroundColor": "#172237", "padding": "20px", "borderRadius": "6px", "border": f"2px solid {ACCENT_CYAN}"},
         children=[
-            dbc.Badge("EVIDENCE-LINKED MITIGATION PATHWAY", color="success", className="mb-2"),
-            html.H4(row_data["Risk"], style={"fontWeight": "bold", "color": TEXT_LIGHT}),
-            html.P([html.Strong("Operational Mitigation Script: "), row_data["Mitigation"]], style={"fontSize": "1rem", "lineHeight": "1.5", "marginTop": "10px"}),
-            html.Hr(style={"borderColor": "#2A3457"}),
-            html.Span(f"Verification Confidence: {row_data['Tier']}", style={"fontSize": "0.8rem", "color": ACCENT_CYAN, "fontStyle": "italic"})
+            dbc.Badge("EVIDENCE-LINKED MITIGATION PATHWAY", color="success", className="mb-2", style={"fontSize": "0.7rem"}),
+            html.H5(row_data["Risk"], style={"fontWeight": "bold", "color": TEXT_LIGHT, "fontSize": "1rem"}),
+            html.P([html.Strong("Operational Mitigation Script: "), row_data["Mitigation"]], style={"fontSize": "0.85rem", "lineHeight": "1.4", "marginTop": "8px", "color": TEXT_LIGHT}),
+            html.Hr(style={"borderColor": "#2A3457", "marginTop": "15px", "marginBottom": "10px"}),
+            html.Span(f"Verification Confidence: {row_data['Tier']}", style={"fontSize": "0.7rem", "color": ACCENT_CYAN, "fontStyle": "italic"})
         ]
     )
 
